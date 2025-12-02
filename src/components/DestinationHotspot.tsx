@@ -1,4 +1,4 @@
-import type { Destination } from '../utility/interfaces';
+import type { Destination } from '../lib/interfaces';
 
 interface DestinationHotspotProps {
   destinations: Destination[];
