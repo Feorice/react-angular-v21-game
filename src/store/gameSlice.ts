@@ -4,13 +4,9 @@ import {
   DESTINATION_TOLERANCE,
   DESTINATIONS,
   STARTING_POINT,
-} from '../utility/constants.ts';
-import type {
-  Destination,
-  Point,
-  WalkingDirection,
-} from '../utility/interfaces';
-import type { RootState } from './store.ts';
+} from '../lib/constants.ts';
+import type { Point, WalkingDirection } from '../lib/interfaces';
+import type { RootState } from './hooks.ts';
 
 interface GameState {
   dimensions: { height: number; width: number };
@@ -18,7 +14,6 @@ interface GameState {
   isDialogOpen: boolean;
   visitedKeyDestinations: string[];
   showMascot: boolean;
-  destinations: Destination[];
   walkingDirection: WalkingDirection;
   walkFrame: number;
   pressedKeys: string[];
@@ -29,7 +24,6 @@ const initialState: GameState = {
   isDialogOpen: false,
   visitedKeyDestinations: [],
   showMascot: false,
-  destinations: DESTINATIONS,
   walkingDirection: null,
   walkFrame: 0,
   pressedKeys: [],
@@ -88,7 +82,7 @@ const gameSlice = createSlice({
 
 export const selectActiveDestination = (state: RootState) => {
   const pos = state.game.characterPosition;
-  for (const dest of state.game.destinations) {
+  for (const dest of DESTINATIONS) {
     const distance = Math.sqrt(
       (pos.x - dest.position.x) ** 2 + (pos.y - dest.position.y) ** 2,
     );
@@ -110,5 +104,17 @@ export const {
   setWalkingDirection,
   setDimensions,
 } = gameSlice.actions;
+
+export const selectDimensions = ({ game }: RootState) => game.dimensions;
+export const selectCharacterPosition = ({ game }: RootState) =>
+  game.characterPosition;
+export const selectIsDialogOpen = ({ game }: RootState) => game.isDialogOpen;
+export const selectVisitedKeyDestinations = ({ game }: RootState) =>
+  game.visitedKeyDestinations;
+export const selectShowMascot = ({ game }: RootState) => game.showMascot;
+export const selectWalkingDirection = ({ game }: RootState) =>
+  game.walkingDirection;
+export const selectWalkFrame = ({ game }: RootState) => game.walkFrame;
+export const selectPressedKeys = ({ game }: RootState) => game.pressedKeys;
 
 export default gameSlice.reducer;
